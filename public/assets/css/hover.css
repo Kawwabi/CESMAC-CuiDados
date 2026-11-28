@@ -1,0 +1,22 @@
+/* Hover em gradiente · Canal/CuiDados · Projeto Integrador VI-B · Vinícius Stanley
+   Onde o hover era um contorno laranja, agora há um anel laranja/azul que aparece com fade
+   e gira devagar enquanto o mouse está em cima. */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.btn.s,.tg,.burger,.acct,.grid>.card,.faq{position:relative}
+.btn.s::before,.tg::before,.burger::before,.acct::before,.grid>.card::before,.faq::before{
+  --rw:1px;--ro:-1px;
+  content:"";position:absolute;inset:var(--ro);padding:var(--rw);border-radius:inherit;pointer-events:none;opacity:0;
+  background:conic-gradient(from var(--ang),var(--ac),var(--bl),var(--ac));
+  background:conic-gradient(from var(--ang) in oklab,var(--ac),var(--bl),var(--ac));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  transition:opacity .4s ease;animation:ringspin 8s linear infinite;animation-play-state:paused}
+.tg::before,.burger::before{--rw:2px;--ro:-3px}
+.btn.s:hover::before,.tg:hover::before,.burger:hover::before,.acct:hover::before,.grid>.card:hover::before,.faq:hover::before{opacity:1;animation-play-state:running}
+@keyframes ringspin{to{--ang:360deg}}
+
+/* o contorno laranja antigo sai de cena (o de foco por teclado continua) */
+.btn.s:hover,.acct:hover,.grid>.card:hover{border-color:var(--bd)}
+.faq:hover:not([open]){border-color:var(--bd)}
+.tg:hover,.burger:hover{outline-color:transparent}
+.tg:focus-visible,.burger:focus-visible{outline-color:var(--ac)}

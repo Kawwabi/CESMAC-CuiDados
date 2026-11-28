@@ -1,0 +1,3 @@
+# Mantém a pasta no repositório, mas nunca o seu conteúdo (banco, chave, senha inicial)
+*
+!.gitignore

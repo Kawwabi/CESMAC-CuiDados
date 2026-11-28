@@ -1,0 +1,25 @@
+/* Responsivo / menu hambúrguer · CuiDados · Projeto Integrador VI-B · Vinícius Stanley */
+.burger{display:none;width:42px;height:42px;padding:0;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:50%;cursor:pointer;place-content:center;gap:4px}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+.burger.on span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0}
+.burger.on span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+@media(max-width:760px){
+  .bar{gap:0 10px;padding:10px 16px}
+  .burger{display:grid}
+  /* o painel desliza (altura animada), empurrando o conteúdo de forma suave em vez de saltar */
+  nav{order:10;width:100%;flex-direction:column;flex-wrap:nowrap;gap:4px;overflow:hidden;max-height:0;opacity:0;visibility:hidden;margin-top:0;padding-top:0;border-top:1px solid transparent;
+    transition:max-height .3s ease,opacity .25s ease,margin-top .3s ease,padding-top .3s ease,border-color .3s ease,visibility 0s linear .3s}
+  nav.open{max-height:380px;opacity:1;visibility:visible;margin-top:10px;padding-top:10px;border-top-color:var(--bd);
+    transition:max-height .3s ease,opacity .25s ease,margin-top .3s ease,padding-top .3s ease,border-color .3s ease,visibility 0s}
+  nav button{width:100%;text-align:left;padding:12px 14px}
+  nav button[aria-current=page]{box-shadow:inset 4px 0 0 var(--ac)}
+  .acct-w{position:static}
+  .menu{left:16px;right:16px;top:100%;margin-top:6px;min-width:0}
+  main{padding:24px 16px 56px}
+  .hero{padding:8px 0 28px;gap:24px}
+  .tabs{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.tabs .btn{white-space:nowrap}
+  .toolbar .grow{min-width:0}
+  footer{padding:24px 16px}
+}

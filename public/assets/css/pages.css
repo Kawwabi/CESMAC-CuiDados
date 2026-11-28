@@ -1,0 +1,49 @@
+/* Páginas (início, política, rodapé) · CuiDados · Projeto Integrador VI-B · Vinícius Stanley */
+.logo{background:none;border:0;padding:0;color:inherit;font-family:inherit;cursor:pointer;text-align:left}
+.logo i{transition:filter .2s}.logo:hover i{filter:brightness(1.1)}
+.hero h1{max-width:18ch;margin-top:14px}.hero .tag{font-size:.82rem;padding-inline:14px}
+.big b{font-size:1.25rem;letter-spacing:-.01em}.big ul{list-style:none;padding:0}.big li{display:flex;gap:10px;margin:12px 0;font-weight:600}.big li::before{content:"✓";font-weight:800}
+.sec{margin:56px 0 6px;font-size:1.6rem}.sec-sub{margin:0 0 20px;color:var(--mu);max-width:62ch}
+.num{width:34px;height:34px;border-radius:50%;border:2px solid var(--ac);display:inline-grid;place-items:center;font-weight:800;flex:none}
+.step .num{margin-bottom:12px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--ac);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:22px;height:22px;fill:none;stroke:var(--ac-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.faq{border:1px solid var(--bd);border-radius:var(--r);background:var(--sf);margin-bottom:10px;transition:border-color .2s}
+.faq:hover,.faq[open]{border-color:var(--ac)}
+.faq summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--ac);font-size:1.4rem;line-height:1;transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}.faq p{margin:0;padding:0 18px 16px;color:var(--mu)}.faq p.in{animation:dropin .28s ease-out}
+@keyframes dropin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.cta{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--sf2);border:1px solid var(--bd);border-radius:24px;padding:28px;margin-top:48px}
+.stack{display:grid;gap:16px;margin-top:16px}.doc h3{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sum{margin:8px 0;padding-left:20px}.sum li{margin:6px 0}
+.keyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ac-t);cursor:pointer;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2px;text-underline-offset:4px;transition:color .2s,text-decoration-thickness .15s}
+.lnk:hover{color:var(--bl-t);text-decoration-thickness:4px}
+footer p{margin:4px 0}
+@media(max-width:760px){.sec{margin-top:44px}.cta{padding:22px}}
+
+/* Página Sobre: espaçamento mais compacto */
+#v-sobre .sec{margin-top:32px}#v-sobre .sec-sub{margin-bottom:10px}#v-sobre .grid{margin-top:14px}#v-sobre .cta{margin-top:0}
+
+.logo span{color:var(--bl)}.logo b{color:var(--ac);font-weight:inherit}
+.tag.bl{background:var(--bl);color:var(--bl-ink);border-color:var(--bl)}
+::selection{background:var(--bl);color:var(--bl-ink)}
+
+/* Alternância laranja / azul (o laranja é a cor primária; o azul entra de dois em dois) */
+.grid>.card:nth-child(even) .num,.stack>.card:nth-child(even) .num{border-color:var(--bl)}
+.grid>.card:nth-child(even) .ico{background:var(--bl)}.grid>.card:nth-child(even) .ico svg{stroke:var(--bl-ink)}
+.faq:nth-of-type(even) summary::after{color:var(--bl)}
+
+/* Gradiente laranja → azul, só em três pontos: marca do logo e a faixa dos blocos finais */
+.logo i{background:linear-gradient(135deg,var(--bl) 20%,var(--ac) 80%)}
+.cta{position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--ac) 30%,var(--bl) 70%)}
+
+/* Página Sobre: texto maior e justificado */
+#v-sobre .lead{font-size:1.25rem;line-height:1.7}
+#v-sobre .sec-sub{max-width:78ch;font-size:1.12rem;line-height:1.75;text-align:justify;hyphens:auto}
+#v-sobre .card p,#v-sobre .cta p,#v-sobre .sum li{font-size:1.04rem;line-height:1.7;text-align:justify;hyphens:auto}
+#v-sobre .grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+#v-sobre .cta{display:block}
+@media(max-width:760px){#v-sobre .grid{grid-template-columns:1fr}#v-sobre .lead{font-size:1.12rem}}

@@ -1,0 +1,15 @@
+/* Centralização vertical óptica do texto em círculos e etiquetas · CuiDados · Vinícius Stanley
+   Fontes têm espaço extra abaixo da linha de base, o que faz números e rótulos parecerem altos demais. */
+
+/* Base (todos os navegadores): line-height justo e leve compensação para baixo */
+.num,.av{line-height:1;padding-top:.12em}
+.tag{line-height:1;padding:6px 10px 5px}
+
+/* Navegadores com text-box-trim: o texto é aparado na altura das maiúsculas/números e centralizado de verdade */
+@supports (text-box:trim-both cap alphabetic){
+  .num,.av,.tag{display:inline-block;line-height:1;text-box:trim-both cap alphabetic}
+  .num{text-align:center;height:auto;padding:calc((30px - 1cap) / 2) 0}   /* 34px = 30 + borda de 2×2 */
+  .av{text-align:center;height:auto;padding:calc((32px - 1cap) / 2) 0}
+  .av.lg{padding:calc((52px - 1cap) / 2) 0}
+  .tag{padding:calc((22px - 1cap) / 2) 10px}                                /* 24px = 22 + borda de 2×1 */
+}

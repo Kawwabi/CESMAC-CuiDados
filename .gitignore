@@ -1,0 +1,29 @@
+# Dados, segredos e backups: nunca versionar
+/data/*
+!/data/.gitignore
+/backups/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.key
+primeiro_acesso.txt
+.env
+.env.*
+
+# Logs e temporários
+*.log
+*.tmp
+*.swp
+
+# Editores e sistema operacional
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Dependências (caso sejam adicionadas no futuro)
+/vendor/
+/node_modules/
